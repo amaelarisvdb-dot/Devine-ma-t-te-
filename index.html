@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>Devine ma tête — Party Game</title>
+<style>
+:root{--bg:#090b12;--panel:#141824;--panel2:#1b2030;--line:#2b3143;--purple:#a78bfa;--text:#f4f2fb;--muted:#a3a5b5;--green:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#292044 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:13px 16px;font-weight:750;color:#100d19;background:linear-gradient(135deg,#c4b5fd,#8b5cf6);box-shadow:0 8px 25px #8b5cf633}button.secondary{background:#242a3a;color:var(--text);box-shadow:none;border:1px solid var(--line)}button.ghost{background:transparent;color:var(--muted);box-shadow:none;border:1px solid var(--line)}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#31234e,#171b2a);display:grid;place-items:center;font-size:22px;border:1px solid #55417d}.tag{font-size:11px;color:var(--green);border:1px solid #24533a;padding:5px 9px;border-radius:30px;background:#10251b}
+h1{font-size:clamp(34px,8vw,56px);line-height:1.02;letter-spacing:-.05em;margin:8px 0 12px}h1 span{color:var(--purple)}h2{font-size:23px;margin:0 0 14px;letter-spacing:-.03em}.muted{color:var(--muted)}.small{font-size:13px}.hero{text-align:center;padding:30px 8px 24px}.hero p{max-width:500px;margin:0 auto 22px;color:var(--muted)}.hero-art{height:150px;max-width:520px;margin:0 auto 22px;border:1px solid #35304b;border-radius:22px;background:radial-gradient(circle at 50% 45%,#6342a455,transparent 35%),linear-gradient(120deg,#171b2b,#10121d);display:flex;align-items:center;justify-content:center;gap:12px;font-size:45px;box-shadow:inset 0 0 50px #8b5cf611}
+.card{background:linear-gradient(160deg,#171c2a,#111520);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 14px 40px #0003}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:13px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#0d111b;color:var(--text);outline:none}.field input:focus{border-color:var(--purple)}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.full{width:100%}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice{padding:13px;border:1px solid var(--line);border-radius:13px;background:#101521;color:var(--text);text-align:left;box-shadow:none}.choice.active{border-color:var(--purple);background:#29213f}.hidden{display:none!important}.roomcode{font-size:34px;letter-spacing:.18em;color:#d4c6ff;font-weight:900;text-align:center;padding:10px}.players{display:flex;flex-wrap:wrap;gap:8px}.pill{padding:8px 12px;background:#202638;border:1px solid var(--line);border-radius:30px;font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#0d111b;border:1px solid var(--line);padding:13px;border-radius:14px}.stat strong{display:block;font-size:25px;color:#d4c6ff}.person{min-height:220px;border-radius:18px;border:1px solid #44365f;background:radial-gradient(circle at 50% 35%,#7651a966,transparent 38%),linear-gradient(140deg,#25203a,#101521);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}.person .emoji{font-size:76px;filter:drop-shadow(0 10px 12px #0008)}.person strong{font-size:24px;margin-top:8px}.question-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.question-grid button{background:#202638;color:var(--text);border:1px solid var(--line);box-shadow:none;font-size:13px;padding:11px}.notice{border-left:3px solid var(--purple);padding:10px 13px;background:#171426;color:#c9c2da;border-radius:0 10px 10px 0;font-size:13px}.footer{text-align:center;color:#777b8d;font-size:11px;margin-top:25px}
+@media(max-width:440px){.wrap{padding:16px 12px 35px}.card{padding:16px}.row.stack{flex-direction:column}.hero{padding-top:18px}.hero-art{height:125px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">🎭</div><div>DEVINE MA TÊTE<div class="small muted" style="letter-spacing:.12em;font-weight:600">PARTY GAME</div></div></div>
+  <div class="tag">PROTO V1</div>
+</header>
+
+<section id="home">
+  <div class="hero">
+    <div class="hero-art"><span>🕵️</span><span>🎬</span><span>🌟</span><span>🎮</span></div>
+    <h1>QUI SUIS-<span>JE ?</span></h1>
+    <p>Un personnage secret, des questions oui/non et 60 secondes pour le deviner. Réunis tes amis et que le meilleur gagne.</p>
+    <button class="full" id="createBtn">＋ Créer une partie</button>
+  </div>
+  <div class="card">
+    <h2>Rejoindre une partie</h2>
+    <div class="field"><label for="joinCode">CODE DU SALON</label><input id="joinCode" placeholder="Ex. K7P2Q" maxlength="6" autocomplete="off"></div>
+    <button class="secondary full" id="joinBtn">Rejoindre avec un code</button>
+  </div>
+  <div class="card">
+    <h2>Comment jouer ?</h2>
+    <p class="muted small">1. Crée un salon et partage son code. 2. Les autres rejoignent depuis leur téléphone. 3. Les amis voient le personnage secret, sauf la personne qui doit le deviner. 4. Pose des questions et trouve avant la fin du chrono !</p>
+  </div>
+</section>
+
+<section id="lobby" class="hidden">
+  <div class="card">
+    <div class="muted small">SALON DE JEU · DÉMO LOCALE</div>
+    <h2>Invite tes amis</h2>
+    <div class="roomcode" id="roomCode">K7P2Q</div>
+    <button class="secondary full" id="copyCode">Copier le code</button>
+    <div class="field"><label for="playerName">TON PSEUDO</label><input id="playerName" maxlength="18" placeholder="Ton pseudo" value="Joueur 1"></div>
+    <div class="field"><label for="category">CATÉGORIE</label><select id="category"><option>Mix</option><option>Célébrités</option><option>Films et séries</option><option>Jeux vidéo</option><option>Sport</option></select></div>
+    <h2 style="margin-top:20px">Joueurs</h2>
+    <div class="players" id="players"><span class="pill">👤 Joueur 1 · Toi</span></div>
+    <p class="notice">Prototype : les autres joueurs ne sont pas encore connectés en temps réel. Le code est prêt à être remplacé par un vrai salon synchronisé.</p>
+    <button class="full" id="startBtn">Lancer la démo →</button>
+    <button class="ghost full" style="margin-top:8px" id="backHome">Retour</button>
+  </div>
+</section>
+
+<section id="game" class="hidden">
+  <div class="row" style="justify-content:space-between;margin:10px 0 14px"><div><div class="muted small">MANCHE <span id="round">1</span></div><strong>À toi de jouer</strong></div><button class="ghost" id="exitBtn" style="flex:0 0 auto">Quitter</button></div>
+  <div class="stats">
+    <div class="stat"><span class="muted small">TEMPS RESTANT</span><strong id="timer">60 s</strong></div>
+    <div class="stat"><span class="muted small">TON SCORE</span><strong id="score">0</strong></div>
+  </div>
+  <div class="card">
+    <h2>Choisis la vue</h2>
+    <div class="row">
+      <button class="secondary" id="guessView">Vue joueur</button>
+      <button class="secondary" id="friendView">Vue amis</button>
+    </div>
+    <div id="secretCard" class="person" style="margin-top:14px">
+      <div class="emoji">🙈</div><strong>Personnage caché</strong><span class="muted small">Tu dois deviner qui tu es !</span>
+    </div>
+    <div id="friendCard" class="person hidden" style="margin-top:14px">
+      <div class="emoji" id="characterEmoji">🧙</div><strong id="characterName">Harry Potter</strong><span class="muted small">Visible par les autres joueurs</span>
+    </div>
+    <div class="notice" style="margin-top:14px">Cette alternance simule les deux écrans. Dans la vraie version, chaque téléphone recevra automatiquement la bonne vue.</div>
+  </div>
+  <div class="card">
+    <h2>Idées de questions</h2>
+    <div class="question-grid">
+      <button>Suis-je réel ?</button><button>Suis-je un homme ?</button>
+      <button>Suis-je dans un film ?</button><button>Suis-je célèbre ?</button>
+      <button>Ai-je des pouvoirs ?</button><button>Suis-je chanteur ?</button>
+    </div>
+    <div class="row stack" style="margin-top:14px">
+      <button id="foundBtn">J'ai trouvé ! +1 point</button>
+      <button class="secondary" id="skipBtn">Passer</button>
+    </div>
+  </div>
+</section>
+<div class="footer">DEVINE MA TÊTE · PROTOTYPE — PAS ENCORE DE MULTIJOUEUR EN DIRECT</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let code="";let score=0;let round=1;let timer=null;let seconds=60;
+const people=[["🧙","Harry Potter"],["🦖","Shrek"],["🕷️","Spider-Man"],["🎤","Taylor Swift"],["⚽","Kylian Mbappé"],["🧛","Mercredi Addams"],["🦁","Simba"],["🧑‍🚀","Buzz l'Éclair"],["🧑‍🎤","Beyoncé"],["🦇","Batman"],["🐭","Mickey Mouse"],["🧟","Wednesday"]];
+let current=0;
+function show(id){["home","lobby","game"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function makeCode(){return Array.from({length:5},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random()*32)]).join("");}
+function setPerson(){current=Math.floor(Math.random()*people.length);$("characterEmoji").textContent=people[current][0];$("characterName").textContent=people[current][1];}
+function startTimer(){clearInterval(timer);seconds=60;$("timer").textContent=seconds+" s";timer=setInterval(()=>{seconds--;$("timer").textContent=seconds+" s";if(seconds<=0){clearInterval(timer);alert("Temps écoulé ! Essaie une nouvelle manche.");nextRound();}},1000);}
+$("createBtn").onclick=()=>{code=makeCode();$("roomCode").textContent=code;$("joinCode").value=code;show("lobby");};
+$("joinBtn").onclick=()=>{const v=$("joinCode").value.trim().toUpperCase();if(v.length<4){alert("Entre un code de salon valide.");return;}code=v;$("roomCode").textContent=code;show("lobby");};
+$("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(code);$("copyCode").textContent="Code copié !";}catch(e){$("copyCode").textContent="Code : "+code;}};
+$("startBtn").onclick=()=>{const n=$("playerName").value.trim()||"Joueur";$("players").innerHTML='<span class="pill">👤 '+n.replace(/[<>]/g,"")+' · Toi</span>';setPerson();show("game");startTimer();};
+$("backHome").onclick=()=>show("home");$("exitBtn").onclick=()=>{clearInterval(timer);show("lobby");};
+$("guessView").onclick=()=>{$("secretCard").classList.remove("hidden");$("friendCard").classList.add("hidden");};
+$("friendView").onclick=()=>{$("secretCard").classList.add("hidden");$("friendCard").classList.remove("hidden");};
+function nextRound(){round++;$("round").textContent=round;setPerson();$("guessView").click();startTimer();}
+$("foundBtn").onclick=()=>{score++;$("score").textContent=score;nextRound();};
+$("skipBtn").onclick=nextRound;
+const params=new URLSearchParams(location.search);if(params.get("room")){$("joinCode").value=params.get("room").toUpperCase();}
+</script>
+</body></html>
